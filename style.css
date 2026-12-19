@@ -1,0 +1,468 @@
+/* ===== Colours & basics ===== */
+:root {
+  --charcoal: #17191c;
+  --charcoal-light: #24272b;
+  --line-dark: #3d4147;   /* borders on charcoal */
+  --white: #ffffff;
+  --line-light: #d5d7da;  /* borders on white */
+  --grey-dark: #565b62;   /* quiet text on white */
+  --grey-light: #b4b8be;  /* quiet text on charcoal */
+  --accent: #ff4136;
+  --accent-dark: #c81e14; /* accent for small text on white */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* keeps headings visible under the sticky header */
+}
+
+body {
+  font-family: "Archivo", sans-serif;
+  background: var(--white);
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+h1, h2, .logo {
+  font-stretch: 125%; /* Archivo's wide version */
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+p + p {
+  margin-top: 0.8rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 620px;
+}
+
+.muted {
+  color: var(--grey-dark);
+  margin: 0.8rem 0 1.2rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--charcoal);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.9rem 2rem;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: var(--white);
+}
+
+/* On white areas the hover is charcoal, so the button never disappears */
+.card .btn:hover,
+.contact-form .btn:hover {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.btn-small {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ===== Header / nav ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--charcoal);
+  color: var(--white);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.65rem;
+  margin-right: -0.65rem;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--white);
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 7rem 0 0;
+}
+
+/* The "fade": solid accent lines that get thinner, like a skin fade */
+.hero::after {
+  content: "";
+  display: block;
+  height: 96px;
+  margin-top: 5.5rem;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 1px,
+    linear-gradient(var(--accent), var(--accent)) 0 13px / 100% 2px,
+    linear-gradient(var(--accent), var(--accent)) 0 27px / 100% 4px,
+    linear-gradient(var(--accent), var(--accent)) 0 42px / 100% 7px,
+    linear-gradient(var(--accent), var(--accent)) 0 58px / 100% 11px,
+    linear-gradient(var(--accent), var(--accent)) 0 76px / 100% 20px;
+  background-repeat: no-repeat;
+}
+
+.hero-eyebrow {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 10em;
+  margin: 0.8rem 0 1.5rem;
+}
+
+.hero-tagline {
+  font-size: 1.25rem;
+  max-width: 30em;
+  margin-bottom: 2.2rem;
+  color: var(--grey-light);
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 6rem 0;
+}
+
+.section-alt {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.section-intro {
+  color: var(--grey-light);
+  margin-bottom: 2.5rem;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-grid p {
+  max-width: 36em;
+  font-size: 1.1rem;
+}
+
+.about-art {
+  aspect-ratio: 1;
+  background: var(--accent);
+}
+
+.about-art svg {
+  display: block;
+  width: 100%;
+  fill: var(--charcoal);
+}
+
+/* Services */
+.services-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+}
+
+.service {
+  border-top: 2px solid var(--white);
+  padding-top: 1.2rem;
+}
+
+.service-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.service-head h3 {
+  font-size: 1.3rem;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.service p {
+  color: var(--grey-light);
+}
+
+/* Visit */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.card {
+  border: 2px solid var(--charcoal);
+  padding: 2rem;
+}
+
+.hours {
+  list-style: none;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hours li span:last-child {
+  text-align: right;
+}
+
+.open-status {
+  margin-top: 1.2rem;
+  font-weight: 700;
+}
+
+/* Small square marker: accent when open, grey when closed */
+.open-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.6em;
+  background: var(--grey-light);
+}
+
+.open-status.open::before { background: var(--accent); }
+.open-status.closed { color: var(--grey-dark); }
+
+address {
+  font-style: normal;
+  font-size: 1.1rem;
+}
+
+/* Contact form */
+.contact-form {
+  background: var(--white);
+  color: var(--charcoal);
+  padding: 2rem;
+}
+
+.field {
+  margin-bottom: 1.2rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 2px solid #858a91;
+  border-radius: 0; /* phones add rounded corners by default */
+  transition: border-color 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 0;
+  border-color: var(--charcoal);
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field.invalid input,
+.field.invalid textarea {
+  border-color: var(--accent-dark);
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.form-status.error { color: var(--accent-dark); }
+
+/* Footer */
+.site-footer {
+  background: var(--charcoal-light);
+  color: var(--white);
+  padding: 2.5rem 0;
+}
+
+.footer-inner p + p {
+  margin-top: 0.3rem;
+  color: var(--grey-light);
+  font-size: 0.95rem;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card { padding: 1.5rem; }
+}
+
+/* ===== Phone: everything stacks into one column ===== */
+@media (max-width: 680px) {
+  h2 { font-size: 1.8rem; }
+
+  .section { padding: 4rem 0; }
+  .hero { padding-top: 4.5rem; }
+  .hero::after { margin-top: 4rem; }
+
+  .about-grid,
+  .services-grid,
+  .visit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid { gap: 2rem; }
+  .services-grid { gap: 2rem; }
+
+  .about-art {
+    width: 180px;
+    margin: 0 auto;
+  }
+
+  .about-grid h2 {
+    text-align: center;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  /* Mobile menu */
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--charcoal);
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    display: block;
+    padding: 1rem 5%;
+    border-top: 1px solid var(--line-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

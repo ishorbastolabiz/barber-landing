@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge &amp; Fade Barbers | Modern Barber Shop in Toronto</title>
+  <meta name="description" content="Edge &amp; Fade Barbers is a modern barber shop in Toronto for classic cuts, skin fades, beard trims and hot towel shaves.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="logo">Edge &amp; Fade</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">Queen Street West, Toronto</p>
+        <h1>Edge &amp; Fade Barbers</h1>
+        <p class="hero-tagline">Sharp cuts, clean fades and a chair with your name on it.</p>
+        <a href="#visit" class="btn">Visit us</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-art" aria-hidden="true">
+          <!-- Barber's comb: wide teeth on the left, fine teeth on the right -->
+          <svg viewBox="0 0 200 200"><path d="M20 40h160v40H20zM20 80h7v100h-7zM32 80h7v100h-7zM44 80h7v100h-7zM56 80h7v100h-7zM68 80h7v100h-7zM80 80h7v100h-7zM92 80h7v100h-7zM104 80h3v100h-3zM110 80h3v100h-3zM116 80h3v100h-3zM122 80h3v100h-3zM128 80h3v100h-3zM134 80h3v100h-3zM140 80h3v100h-3zM146 80h3v100h-3zM152 80h3v100h-3zM158 80h3v100h-3zM164 80h3v100h-3zM170 80h3v100h-3zM176 80h3v100h-3z"/></svg>
+        </div>
+        <div>
+          <h2>About us</h2>
+          <p>
+            Edge &amp; Fade started with a simple idea: a great haircut shouldn't be a gamble.
+            Our barbers ask how you wear your hair before they pick up the clippers, then
+            take the time to get every line right.
+          </p>
+          <p>
+            Come in for a quick clean-up before work, or sit back for a full cut and hot
+            towel shave. Either way, you'll leave looking sharp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & prices -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <h2>Services and prices</h2>
+        <p class="section-intro">Clear prices, no surprises at the till.</p>
+        <ul class="services-grid">
+          <li class="service">
+            <div class="service-head"><h3>Classic Cut</h3><span class="price">$38</span></div>
+            <p>Scissor or clipper cut, finished with a neck shave and style.</p>
+          </li>
+          <li class="service">
+            <div class="service-head"><h3>Skin Fade</h3><span class="price">$45</span></div>
+            <p>Blended down to the skin, low, mid or high, with a crisp line-up.</p>
+          </li>
+          <li class="service">
+            <div class="service-head"><h3>Beard Trim</h3><span class="price">$25</span></div>
+            <p>Shaped, trimmed and edged, then finished with beard oil.</p>
+          </li>
+          <li class="service">
+            <div class="service-head"><h3>Hot Towel Shave</h3><span class="price">$42</span></div>
+            <p>Hot towels, rich lather and a close straight-razor shave.</p>
+          </li>
+          <li class="service">
+            <div class="service-head"><h3>Cut &amp; Beard</h3><span class="price">$60</span></div>
+            <p>Any haircut plus a full beard trim, all in one visit.</p>
+          </li>
+          <li class="service">
+            <div class="service-head"><h3>Kids Cut</h3><span class="price">$28</span></div>
+            <p>A patient, tidy cut for ages 12 and under.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Hours & location -->
+    <section id="visit" class="section">
+      <div class="container visit-grid">
+        <div class="card">
+          <h2>Hours</h2>
+          <ul class="hours">
+            <li><span>Monday</span><span>Closed</span></li>
+            <li><span>Tuesday – Friday</span><span>10 am – 8 pm</span></li>
+            <li><span>Saturday</span><span>9 am – 6 pm</span></li>
+            <li><span>Sunday</span><span>11 am – 5 pm</span></li>
+          </ul>
+          <p class="open-status" id="open-status" aria-live="polite"></p>
+        </div>
+        <div class="card">
+          <h2>Find us</h2>
+          <address>
+            123 Queen Street West<br>
+            Toronto, ON M5H 2M9<br>
+            <a href="tel:+14165550123">(416) 555-0123</a>
+          </address>
+          <p class="muted">A short walk from Osgoode station. Look for the red door.</p>
+          <a class="btn btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=123+Queen+Street+West+Toronto" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <h2>Get in touch</h2>
+        <p class="section-intro">Questions about a style, a service or a group booking? Send us a message.</p>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/maejdawe" method="POST" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="logo">Edge &amp; Fade Barbers</p>
+      <p>123 Queen Street West, Toronto</p>
+      <p>&copy; <span id="year"></span> Edge &amp; Fade Barbers. Stay sharp.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
